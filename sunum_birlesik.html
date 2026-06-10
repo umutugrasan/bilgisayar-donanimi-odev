@@ -271,6 +271,108 @@
         body.is-fullscreen #progress-fill {
             transition: width 0.4s cubic-bezier(0.16,1,0.3,1);
         }
+
+        /* ====================================================== */
+        /* MOBILE & TABLET RESPONSIVE (≤ 900px wide)               */
+        /* Drops the 16/9 frame, enables vertical scrolling,       */
+        /* fills the viewport, removes desktop-only chrome.        */
+        /* ====================================================== */
+        @media (max-width: 900px) {
+            html, body {
+                overflow-x: hidden !important;
+                overflow-y: auto !important;
+                height: auto !important;
+                min-height: 100vh;
+            }
+            body {
+                padding: 0 !important;
+                margin: 0;
+                align-items: stretch !important;
+                justify-content: flex-start !important;
+                background-size: 18px 18px;
+            }
+            /* Slide frame fills the screen, no 16/9 cage */
+            #slide-frame {
+                max-width: 100% !important;
+                width: 100% !important;
+                aspect-ratio: auto !important;
+                max-height: none !important;
+                min-height: 100vh;
+                height: auto !important;
+                border-radius: 0 !important;
+                border-left: none !important;
+                border-right: none !important;
+                box-shadow: none !important;
+                padding: 12px !important;
+                background-size: 16px 16px;
+            }
+            /* Middle deck: let it grow with content, no overflow cap */
+            #slide-frame > .flex-grow {
+                overflow: visible !important;
+                margin: 8px 0 !important;
+                min-height: 0;
+            }
+            /* Active slide takes natural height & top-aligns */
+            .slide-container {
+                height: auto !important;
+                min-height: 0 !important;
+                justify-content: flex-start !important;
+            }
+            /* Override h-full / justify-center on inner wrappers */
+            .slide-container > div {
+                height: auto !important;
+                justify-content: flex-start !important;
+            }
+            /* Headings get a sane mobile size */
+            .slide-container h1 { font-size: clamp(1.5rem, 7vw, 2.25rem) !important; line-height: 1.1 !important; }
+            .slide-container h2 { font-size: clamp(1.2rem, 5.5vw, 1.65rem) !important; line-height: 1.15 !important; }
+            .slide-container h3 { font-size: clamp(0.95rem, 4vw, 1.15rem) !important; }
+            .slide-container p, .slide-container li { font-size: clamp(0.8rem, 3.4vw, 0.95rem) !important; line-height: 1.45 !important; }
+            /* 3D hosts get a fixed-but-tall enough box on mobile */
+            .three-host { height: 260px !important; min-height: 260px !important; }
+            /* Smaller brutal shadows so the chunky borders don't overflow */
+            .brutal-shadow-md { box-shadow: 4px 4px 0 0 var(--color-black) !important; }
+            .brutal-shadow-lg { box-shadow: 5px 5px 0 0 var(--color-black) !important; }
+            .brutal-shadow-sm { box-shadow: 3px 3px 0 0 var(--color-black) !important; }
+            .brutal-border    { border-width: 2.5px !important; }
+            .brutal-border-thin { border-width: 2px !important; }
+            /* Top deck: tighten gap */
+            #slide-frame > div:first-child { gap: 6px !important; }
+            /* Hide keyboard shortcut hint (no keyboard on phones) */
+            #kb-hint { display: none !important; }
+            /* Bigger touch targets on nav buttons */
+            #slide-frame .keycap {
+                width: 44px !important;
+                height: 44px !important;
+                box-shadow: 0 4px 0 var(--color-black) !important;
+            }
+            /* Bottom deck spacing */
+            #slide-frame > div:last-of-type {
+                padding-top: 10px !important;
+                gap: 8px !important;
+            }
+            /* SVG / illustrations: keep them readable */
+            svg { max-width: 100%; height: auto; }
+            /* Mouse sensor tabs (slide 19) wrap and stay tappable */
+            .mouse-tab { padding: 6px 10px !important; font-size: 11px !important; }
+            /* Reduce overly-large gaps on grids that fight portrait layout */
+            .grid { gap: 10px !important; }
+            /* Cards a touch tighter */
+            .card-beige, .card-green, .card-lavender, .card-peach,
+            .card-yellow, .card-blue, .card-mint {
+                padding: 12px !important;
+            }
+            .card-beige.p-3, .card-green.p-3, .card-blue.p-3,
+            .card-lavender.p-3, .card-peach.p-3, .card-yellow.p-3 { padding: 10px !important; }
+        }
+
+        /* Very small phones: tighten one more step */
+        @media (max-width: 400px) {
+            #slide-frame { padding: 8px !important; }
+            .slide-container h1 { font-size: clamp(1.3rem, 7vw, 1.9rem) !important; }
+            .slide-container h2 { font-size: clamp(1.05rem, 5.5vw, 1.4rem) !important; }
+            .three-host { height: 220px !important; min-height: 220px !important; }
+        }
     </style>
 </head>
 <body class="flex flex-col justify-center items-center min-h-screen py-3 px-3 sm:p-6">
@@ -1863,7 +1965,7 @@
 
         <!-- BOTTOM DECK: CONTROLS -->
         <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-between items-center z-10 pt-3 sm:pt-4 border-t-[3.5px] border-[#1a1a1a]">
-            <div class="text-[10px] sm:text-xs text-gray-600 font-semibold flex items-center gap-1.5 order-2 sm:order-1 bg-white px-3 py-1.5 rounded-lg brutal-border-thin brutal-shadow-sm flex-wrap">
+            <div id="kb-hint" class="text-[10px] sm:text-xs text-gray-600 font-semibold flex items-center gap-1.5 order-2 sm:order-1 bg-white px-3 py-1.5 rounded-lg brutal-border-thin brutal-shadow-sm flex-wrap">
                 <span>Geçiş:</span>
                 <span class="px-1.5 py-0.5 bg-gray-100 brutal-border-thin rounded text-[10px] font-bold">←</span>
                 <span class="px-1.5 py-0.5 bg-gray-100 brutal-border-thin rounded text-[10px] font-bold">→</span>
@@ -4262,13 +4364,20 @@
         document.addEventListener('fullscreenchange', onFsChanged);
         document.addEventListener('webkitfullscreenchange', onFsChanged);
 
-        // Swipe
-        let tx = 0;
-        document.addEventListener('touchstart', e => { tx = e.changedTouches[0].screenX; }, {passive:true});
+        // Swipe — horizontal only. Ignore vertical-dominant gestures so the user
+        // can scroll the page on mobile without accidentally changing slides.
+        let tx = 0, ty = 0;
+        document.addEventListener('touchstart', e => {
+            tx = e.changedTouches[0].screenX;
+            ty = e.changedTouches[0].screenY;
+        }, {passive:true});
         document.addEventListener('touchend', e => {
             const dx = e.changedTouches[0].screenX - tx;
-            if (dx < -50) nextSlide();
-            else if (dx > 50) prevSlide();
+            const dy = e.changedTouches[0].screenY - ty;
+            // Only treat as a horizontal swipe if X movement clearly dominates Y
+            if (Math.abs(dx) < 60 || Math.abs(dy) > Math.abs(dx) * 0.7) return;
+            if (dx < 0) nextSlide();
+            else prevSlide();
         }, {passive:true});
 
         window.addEventListener('resize', () => {
